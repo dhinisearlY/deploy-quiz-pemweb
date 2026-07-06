@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesona Budaya Melayu</title>
+    <style>
+        /* === VARIABEL WARNA (TERMASUK DARK MODE) === */
+        :root {
+            /* Light Mode */
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --primary-color: #006400; /* Hijau Melayu */
+            --secondary-color: #FFD700; /* Kuning Melayu */
+            --accent-color: #8B0000; /* Merah Melayu */
+            --border-color: #dddddd;
+            --input-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode */
+            --bg-color: #121212;
+            --text-color: #f1f1f1;
+            --card-bg: #1e1e1e;
+            --primary-color: #2E8B57; /* Hijau yang lebih terang untuk dark mode */
+            --secondary-color: #DAA520; /* Kuning keemasan */
+            --accent-color: #B22222;
+            --border-color: #333333;
+            --input-bg: #2d2d2d;
+            --shadow: 0 4px 6px rgba(0,0,0,0.5);
+        }
+
+        /* === RESET & PENGATURAN UMUM === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Efek transisi smooth */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* === HEADER === */
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title h1 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Tombol Dark Mode */
+        #theme-toggle {
+            background: var(--secondary-color);
+            color: #000;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        #theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* === KONTEN UTAMA === */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* === GALLERY ADAT (KARTU KONTEN) === */
+        .adat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .adat-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .adat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .adat-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .adat-card p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        /* === BAGIAN KOMENTAR (CRUD) === */
+        .comment-section {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            outline: none;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .btn-cancel {
+            background-color: #666;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+            display: none; /* Disembunyikan secara default */
+        }
+
+        /* Daftar Komentar */
+        .comment-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comment-item {
+            background-color: var(--bg-color);
+            padding: 1.2rem;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .comment-name {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .comment-date {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .comment-text {
+            margin-bottom: 15px;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-edit, .btn-delete {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        .btn-edit { background-color: #f39c12; }
+        .btn-delete { background-color: var(--accent-color); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header dengan Tombol Dark Mode -->
+    <header>
+        <div class="header-title">
+            <h1>Budaya Melayu</h1>
+            <p>Tak Melayu Hilang di Bumi</p>
+        </div>
+        <button id="theme-toggle">🌙 Dark Mode</button>
+    </header>
+
+    <main class="container">
+        <!-- Bagian Galeri Adat (Display Informasi) -->
+        <h2 class="section-title">Ragam Acara Adat Melayu</h2>
+        <section class="adat-grid">
+            <div class="adat-card">
+                <h3>Tepuk Tepung Tawar</h3>
+                <p>Ritual pemberkatan berupa menepuk-nepuk bedak/ramuan khusus ke telapak tangan orang yang memiliki hajat (pernikahan, khitanan, syukuran) sebagai bentuk doa restu dan penolak bala.</p>
+            </div>
+            <div class="adat-card">
+                <h3>Petang Megang</h3>
+                <p>Tradisi mandi balimau (mandi menggunakan jeruk limau dan wewangian) yang dilakukan oleh masyarakat Melayu sehari menjelang masuknya bulan suci Ramadan untuk menyucikan diri.</p>
+            </div>
+            <div class="adat-card">
+                <h3>Pacu Jalur</h3>
+                <p>Perlombaan mendayung perahu panjang tradisional khas Kuantan Singingi, Riau. Acara ini bukan sekadar olahraga, melainkan pesta rakyat yang penuh dengan nilai gotong royong dan magis.</p>
+            </div>
+            <div class="adat-card">
+                <h3>Berinai Curi</h3>
+                <p>Tradisi memasangkan inai (pacar kuku) pada calon pengantin di malam hari sebelum akad nikah. Disebut 'curi' karena dilakukan secara diam-diam oleh sanak saudara untuk mempercantik pengantin.</p>
+            </div>
+        </section>
+
+        <!-- Bagian CRUD Komentar -->
+        <h2 class="section-title">Tinggalkan Jejak & Komentar</h2>
+        <section class="comment-section">
+            <form id="comment-form">
+                <input type="hidden" id="edit-id" value="">
+                
+                <div class="form-group">
+                    <label for="nama">Nama Anda:</label>
+                    <input type="text" id="nama" required placeholder="Tuliskan nama Anda...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="komentar">Komentar / Pesan:</label>
+                    <textarea id="komentar" rows="4" required placeholder="Apa pendapat Anda tentang budaya Melayu?..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="btn-submit">Kirim Komentar</button>
+                <button type="button" class="btn-cancel" id="btn-cancel">Batal Edit</button>
+            </form>
+
+            <div class="comment-list" id="comment-list">
+                <!-- Komentar dari JavaScript akan dirender di sini -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* =========================================
+           1. LOGIKA DARK MODE
+        ========================================= */
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Cek localStorage apakah user sebelumnya pakai dark mode
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            htmlElement.setAttribute('data-theme', 'dark');
+            themeToggleBtn.textContent = ' Light Mode';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                htmlElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.textContent = ' Light Mode';
+            } else {
+                htmlElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.textContent = ' Dark Mode';
+            }
+        });
+
+        /* =========================================
+           2. LOGIKA CRUD KOMENTAR (LOCALSTORAGE)
+        ========================================= */
+        const commentForm = document.getElementById('comment-form');
+        const namaInput = document.getElementById('nama');
+        const komentarInput = document.getElementById('komentar');
+        const editIdInput = document.getElementById('edit-id');
+        const commentList = document.getElementById('comment-list');
+        const btnSubmit = document.getElementById('btn-submit');
+        const btnCancel = document.getElementById('btn-cancel');
+
+        // Mengambil data komentar, jika kosong beri 1 komentar contoh
+        function getComments() {
+            const data = localStorage.getItem('melayuComments');
+            if (data) {
+                return JSON.parse(data);
+            } else {
+                const contohData = [{
+                    id: Date.now(),
+                    nama: "Datuk Sri",
+                    teks: "Situs web yang sangat bagus! Melestarikan budaya adalah tugas kita bersama.",
+                    tanggal: new Date().toLocaleDateString('id-ID')
+                }];
+                localStorage.setItem('melayuComments', JSON.stringify(contohData));
+                return contohData;
+            }
+        }
+
+        // Menyimpan data komentar
+        function saveComments(comments) {
+            localStorage.setItem('melayuComments', JSON.stringify(comments));
+        }
+
+        // Menampilkan data komentar (READ)
+        function renderComments() {
+            const comments = getComments();
+            commentList.innerHTML = ''; // Kosongkan div
+
+            if (comments.length === 0) {
+                commentList.innerHTML = '<p style="text-align:center; opacity:0.6;">Belum ada komentar. Jadilah yang pertama!</p>';
+                return;
+            }
+
+            // Urutkan dari yang terbaru
+            comments.sort((a, b) => b.id - a.id).forEach(comment => {
+                const commentEl = document.createElement('div');
+                commentEl.className = 'comment-item';
+                commentEl.innerHTML = `
+                    <div class="comment-header">
+                        <span class="comment-name">${comment.nama}</span>
+                        <span class="comment-date">${comment.tanggal}</span>
+                    </div>
+                    <div class="comment-text">${comment.teks}</div>
+                    <div class="comment-actions">
+                        <button class="btn-edit" onclick="editComment(${comment.id})">Edit</button>
+                        <button class="btn-delete" onclick="deleteComment(${comment.id})">Hapus</button>
+                    </div>
+                `;
+                commentList.appendChild(commentEl);
+            });
+        }
+
+        // Menambah atau Mengubah Komentar (CREATE & UPDATE)
+        commentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let comments = getComments();
+            const editId = editIdInput.value;
+
+            if (editId === "") {
+                // Proses CREATE
+                const newComment = {
+                    id: Date.now(), // Menggunakan timestamp sebagai ID unik
+                    nama: namaInput.value,
+                    teks: komentarInput.value,
+                    tanggal: new Date().toLocaleDateString('id-ID')
+                };
+                comments.push(newComment);
+            } else {
+                // Proses UPDATE
+                comments = comments.map(comment => {
+                    if (comment.id == editId) {
+                        return {
+                            ...comment,
+                            nama: namaInput.value,
+                            teks: komentarInput.value,
+                            tanggal: comment.tanggal + " (Diedit)" // Penanda jika diedit
+                        };
+                    }
+                    return comment;
+                });
+                resetForm();
+            }
+
+            saveComments(comments);
+            renderComments();
+            commentForm.reset();
+        });
+
+        // Menyiapkan form untuk EDIT data
+        function editComment(id) {
+            const comments = getComments();
+            const comment = comments.find(c => c.id === id);
+
+            if (comment) {
+                namaInput.value = comment.nama;
+                komentarInput.value = comment.teks;
+                editIdInput.value = comment.id;
+
+                btnSubmit.textContent = "Simpan Perubahan";
+                btnCancel.style.display = "block";
+                
+                // Scroll halus ke arah form
+                document.querySelector('.comment-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Batal Edit
+        btnCancel.addEventListener('click', resetForm);
+
+        function resetForm() {
+            commentForm.reset();
+            editIdInput.value = "";
+            btnSubmit.textContent = "Kirim Komentar";
+            btnCancel.style.display = "none";
+        }
+
+        // Menghapus komentar (DELETE)
+        function deleteComment(id) {
+            const konfirmasi = confirm("Apakah Anda yakin ingin menghapus komentar ini?");
+            if (konfirmasi) {
+                let comments = getComments();
+                comments = comments.filter(comment => comment.id !== id); // Saring array untuk membuang ID tersebut
+                
+                saveComments(comments);
+                renderComments();
+
+                // Jika user sedang mengedit data yang dihapus, batalkan form edit
+                if (editIdInput.value == id) {
+                    resetForm();
+                }
+            }
+        }
+
+        // Jalankan saat pertama kali halaman dibuka
+        renderComments();
+
+    </script>
+</body>
+</html>
